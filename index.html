@@ -1,0 +1,496 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Home - Limpeza Premium de Estofados em São Paulo | Sofás, Colchões e Tapetes</title>
+    <meta name="description" content="Limpeza profissional de estofados em São Paulo. Removemos 99,9% dos ácaros e bactérias de sofás, colchões e tapetes. Avaliação gratuita. Orçamento sem compromisso.">
+    <meta name="keywords" content="limpeza de estofados São Paulo, limpeza de sofás, limpeza de colchões, limpeza de tapetes, higienização de estofados, remoção de ácaros, limpeza profissional">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Aura Home">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Aura Home - Limpeza Premium de Estofados">
+    <meta property="og:description" content="Transformamos estofados em obras-primas de limpeza. Removemos 99,9% dos ácaros e bactérias. Avaliação gratuita em São Paulo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aurahome.com.br">
+    <meta property="og:image" content="https://aurahome.com.br/og-image.jpg">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aura Home - Limpeza Premium de Estofados">
+    <meta name="twitter:description" content="Limpeza profissional de estofados em São Paulo. Avaliação gratuita.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://aurahome.com.br">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Aura Home",
+        "description": "Limpeza profissional de estofados em São Paulo",
+        "url": "https://aurahome.com.br",
+        "telephone": "+55-11-99999-9999",
+        "email": "contato@aurahome.com.br",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "São Paulo",
+            "addressRegion": "SP",
+            "addressCountry": "BR"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -23.5505,
+            "longitude": -46.6333
+        },
+        "openingHours": "Mo-Sa 08:00-18:00",
+        "serviceArea": {
+            "@type": "City",
+            "name": "São Paulo"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Serviços de Limpeza",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Limpeza de Sofás e Cadeiras",
+                        "description": "Limpeza e higienização profissional de sofás e cadeiras"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Limpeza de Colchões",
+                        "description": "Higienização profissional de colchões"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Limpeza de Tapetes",
+                        "description": "Limpeza profissional de tapetes"
+                    }
+                }
+            ]
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "500"
+        }
+    }
+    </script>
+    
+    <style>
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .animate-fade-in { animation: fadeIn 1s ease-out forwards; opacity: 0; }
+        .animate-slide-up { animation: slideUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .animate-slide-left { animation: slideLeft 0.8s ease-out forwards; opacity: 0; transform: translateX(30px); }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; opacity: 0; transform: scale(0.95); }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideLeft { to { opacity: 1; transform: translateX(0); } }
+        @keyframes scaleIn { to { opacity: 1; transform: scale(1); } }
+        .gradient-text { background: linear-gradient(135deg, #7FDBCA, #688E23); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.95); }
+        .btn-gradient { background: linear-gradient(135deg, #7FDBCA, #99D4AA, #688E23); }
+        .btn-gradient:hover { background: linear-gradient(135deg, #6BC7B5, #85C296, #5A751F); }
+    </style>
+</head>
+<body class="font-inter antialiased bg-white text-cinza-escuro">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 glass-effect border-b z-50 animate-fade-in border-cinza-claro/50" role="navigation" aria-label="Menu principal">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="text-xl tracking-tight font-semibold text-aqua-verde">Aura Home</div>
+                <div class="hidden lg:flex items-center space-x-10 text-sm font-medium">
+                    <a href="#sobre" class="transition-all duration-300 text-cinza-escuro/70 hover:text-aqua-verde">Sobre</a>
+                    <a href="#servicos" class="transition-all duration-300 text-cinza-escuro/70 hover:text-aqua-verde">Serviços</a>
+                    <a href="#processo" class="transition-all duration-300 text-cinza-escuro/70 hover:text-aqua-verde">Processo</a>
+                    <button class="btn-gradient px-6 py-2.5 rounded-md text-white font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        <div class="flex items-center gap-2">
+                            Contato
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m7 7 10 10-5 1z"></path><path d="l6 2 2 6"></path></svg>
+                        </div>
+                    </button>
+                </div>
+                <button class="lg:hidden text-cinza-escuro" aria-label="Abrir menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-6 h-6"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-b from-white to-cinza-claro/30 pt-40 px-6 pb-24">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-6xl md:text-8xl font-semibold text-cinza-escuro tracking-tighter leading-none mb-8 animate-slide-up">
+                Seu lar merece<br>uma nova <span class="gradient-text font-semibold">aura</span>
+            </h1>
+            <p class="text-2xl text-cinza-escuro/80 leading-relaxed max-w-3xl mx-auto mb-12 animate-slide-up" style="animation-delay: 0.2s;">
+                Transformamos estofados em obras-primas de limpeza.<br>
+                Sua casa, renovada. Sua família, protegida.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center animate-slide-up" style="animation-delay: 0.4s;">
+                <button class="btn-gradient px-10 py-4 rounded-full text-lg font-medium text-white transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl">
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" class="lucide lucide-calendar w-5 h-5"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                        Agendar avaliação gratuita
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m7 7 10 10-5 1z"></path><path d="l6 2 2 6"></path></svg>
+                    </div>
+                </button>
+                <button class="border-2 px-10 py-4 rounded-full transition-all duration-300 text-lg border-aqua-verde text-aqua-verde hover:border-verde-musgo hover:bg-aqua-verde hover:text-white">
+                    Ver nosso trabalho
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-20 animate-scale-in" style="animation-delay: 0.6s;">
+                <div class="text-center">
+                    <div class="text-3xl font-semibold text-aqua-verde mb-1">500+</div>
+                    <div class="text-sm text-cinza-escuro/70">Lares transformados</div>
+                </div>
+                <div class="text-center border-l border-r border-cinza-claro">
+                    <div class="text-3xl font-semibold text-aqua-verde mb-1">99%</div>
+                    <div class="text-sm text-cinza-escuro/70">Clientes satisfeitos</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-semibold text-aqua-verde mb-1">5 anos</div>
+                    <div class="text-sm text-cinza-escuro/70">De experiência</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problema -->
+    <section class="py-24 px-6 bg-cinza-escuro text-white" aria-label="Problemas dos estofados">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight mb-8 animate-slide-up text-aqua-verde">O inimigo invisível</h2>
+                <p class="text-xl max-w-3xl mx-auto leading-relaxed animate-slide-up text-white/80" style="animation-delay: 0.1s;">
+                    Milhões de ácaros, bactérias e toxinas habitam seus estofados neste exato momento,
+                    comprometendo a saúde e bem-estar da sua família.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <article class="text-center group animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-aqua-claro/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-aqua-claro/30 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bug" class="lucide lucide-bug w-8 h-8 text-aqua-verde"><path d="m8 2 1.88 1.88"></path><path d="M14.12 3.88 16 2"></path><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"></path><path d="M12 20v-9"></path><path d="M6.53 9C4.6 8.8 3 7.1 3 5"></path><path d="M6 13H2"></path><path d="M3 21c0-2.1 1.7-3.9 3.8-4"></path><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"></path><path d="M22 13h-4"></path><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"></path></svg>
+                    </div>
+                    <h3 class="text-xl mb-4 text-aqua-verde">2 milhões de ácaros</h3>
+                    <p class="text-white/70 leading-relaxed">Por metro quadrado de estofado. Principais causadores de alergias respiratórias e problemas de pele.</p>
+                </article>
+                
+                <article class="text-center group animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="w-20 h-20 bg-aqua-claro/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-aqua-claro/30 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="droplets" class="lucide lucide-droplets w-8 h-8 text-aqua-verde"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg>
+                    </div>
+                    <h3 class="text-xl mb-4 text-aqua-verde">Bactérias nocivas</h3>
+                    <p class="text-white/70 leading-relaxed">Proliferam em ambientes úmidos, causando odores desagradáveis e riscos à saúde respiratória.</p>
+                </article>
+                
+                <article class="text-center group animate-slide-up" style="animation-delay: 0.4s;">
+                    <div class="w-20 h-20 bg-aqua-claro/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-aqua-claro/30 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="wind" class="lucide lucide-wind w-8 h-8 text-aqua-verde"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg>
+                    </div>
+                    <h3 class="text-xl mb-4 text-aqua-verde">Toxinas acumuladas</h3>
+                    <p class="text-white/70 leading-relaxed">Resíduos químicos invisíveis que afetam a qualidade do ar e podem causar irritações.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="py-24 px-6 bg-white" aria-label="Sobre a Aura Home">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="animate-slide-up">
+                    <h2 class="text-4xl font-semibold text-aqua-verde tracking-tight mb-8">Nossa missão é simples</h2>
+                    <div class="space-y-6 text-lg leading-relaxed text-cinza-escuro/80">
+                        <p>
+                            Não fazemos apenas limpeza — fazemos <strong class="text-verde-musgo">transformação</strong>. 
+                            Cada estofado que tocamos recebe um tratamento premium que vai além do visível.
+                        </p>
+                        <p>
+                            Utilizamos tecnologia avançada e produtos ecológicos para eliminar 99,9% dos ácaros, 
+                            bactérias e odores, devolvendo a vitalidade ao seu lar.
+                        </p>
+                        <p>
+                            Sua família merece respirar ar puro em um ambiente verdadeiramente limpo e saudável.
+                        </p>
+                    </div>
+                    <div class="mt-10">
+                        <button class="btn-gradient px-6 py-3 rounded-md text-white font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                            <div class="flex items-center gap-2">
+                                Conheça nossa história
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m7 7 10 10-5 1z"></path><path d="l6 2 2 6"></path></svg>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-slide-left" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=700&amp;h=500&amp;fit=crop" alt="Casa limpa e aconchegante com estofados higienizados" class="w-full rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl">
+                            <div class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check w-8 h-8 text-verde-musgo"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                                <div>
+                                    <div class="text-cinza-escuro font-medium">100% Seguro</div>
+                                    <div class="text-sm text-cinza-escuro/70">Para toda família</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-24 px-6 bg-cinza-claro/30" aria-label="Nossos serviços">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 animate-slide-up">
+                <h2 class="text-4xl font-semibold text-aqua-verde tracking-tight mb-6">Serviços premium</h2>
+                <p class="text-xl max-w-2xl mx-auto text-cinza-escuro/80">Cada serviço é um ritual de transformação executado com precisão científica</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 animate-scale-in">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&amp;h=400&amp;fit=crop" alt="Limpeza e higienização profissional de cadeira estofada" class="w-full h-48 object-cover rounded-xl mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="armchair" class="lucide lucide-armchair w-6 h-6 text-verde-musgo"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"></path><path d="M5 18v2"></path><path d="M19 18v2"></path></svg>
+                        <h3 class="text-xl text-cinza-escuro">Limpeza e Higienização de Cadeira</h3>
+                    </div>
+                    <p class="text-cinza-escuro/70 leading-relaxed mb-6">
+                        A limpeza e higienização Acquazero remove manchas e sujeira profunda, trazendo sua beleza original e prolongando a durabilidade do seu estofado. Conte conosco para cuidar de tudo para você.
+                    </p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-2xl font-semibold text-verde-musgo">A partir de R$ 170,00</span>
+                    </div>
+                    <button class="btn-gradient w-full py-3 rounded-full text-white font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Agendar Serviço
+                    </button>
+                </article>
+                
+                <article class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 animate-scale-in" style="animation-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&amp;h=400&amp;fit=crop" alt="Limpeza e higienização profissional de colchão" class="w-full h-48 object-cover rounded-xl mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bed-single" class="lucide lucide-bed-single w-6 h-6 text-verde-musgo"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"></path><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path><path d="M3 18h18"></path></svg>
+                        <h3 class="text-xl text-cinza-escuro">Limpeza e Higienização de Colchão</h3>
+                    </div>
+                    <p class="text-cinza-escuro/70 leading-relaxed mb-6">
+                        A limpeza do colchão Acquazero maior durabilidade, evita a proliferação dos ácaros e, consequentemente, as crises alérgicas e respiratórias, o que contribui para uma boa noite de sono e sem espirros.
+                    </p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-2xl font-semibold text-verde-musgo">A partir de R$ 60,00</span>
+                    </div>
+                    <button class="btn-gradient w-full py-3 rounded-full text-white font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Agendar Serviço
+                    </button>
+                </article>
+                
+                <article class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 animate-scale-in md:col-span-2 lg:col-span-1" style="animation-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1615927998810-ca467ad48c5f?w=800&amp;q=80" alt="Limpeza e higienização profissional de tapetes" class="w-full h-48 object-cover rounded-xl mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="square" class="lucide lucide-square w-6 h-6 text-verde-musgo"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg>
+                        <h3 class="text-xl text-cinza-escuro">Limpeza de Tapetes</h3>
+                    </div>
+                    <p class="text-cinza-escuro/70 leading-relaxed mb-6">
+                        Limpeza profunda de tapetes com remoção completa de sujeiras, manchas e odores. Tecnologia que preserva as fibras e cores originais, garantindo um tapete como novo.
+                    </p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-2xl font-semibold text-verde-musgo">A partir de R$ 15,00/m²</span>
+                    </div>
+                    <button class="btn-gradient w-full py-3 rounded-full text-white font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Agendar Serviço
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section id="processo" class="py-24 px-6 bg-white" aria-label="Nosso processo">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 animate-slide-up">
+                <h2 class="text-4xl font-semibold text-aqua-verde tracking-tight mb-6">Nosso processo premium</h2>
+                <p class="text-xl max-w-2xl mx-auto text-cinza-escuro/80">Transformação através de ciência e precisão</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center animate-scale-in">
+                    <div class="w-16 h-16 bg-aqua-verde/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-aqua-verde">1</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-cinza-escuro">Avaliação</h3>
+                    <p class="text-cinza-escuro/70">Análise completa do estofado para definir o tratamento ideal</p>
+                </div>
+                
+                <div class="text-center animate-scale-in" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-aqua-verde/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-aqua-verde">2</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-cinza-escuro">Preparação</h3>
+                    <p class="text-cinza-escuro/70">Aspiração profunda e pré-tratamento das manchas</p>
+                </div>
+                
+                <div class="text-center animate-scale-in" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-aqua-verde/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-aqua-verde">3</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-cinza-escuro">Higienização</h3>
+                    <p class="text-cinza-escuro/70">Limpeza profunda com produtos ecológicos e seguros</p>
+                </div>
+                
+                <div class="text-center animate-scale-in" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-aqua-verde/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-aqua-verde">4</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3 text-cinza-escuro">Finalização</h3>
+                    <p class="text-cinza-escuro/70">Secagem rápida e aplicação de proteção anti-manchas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-24 px-6 bg-gradient-to-b from-cinza-claro/30 to-white" aria-label="Chamada para ação">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-semibold tracking-tight mb-8 animate-slide-up text-cinza-escuro">
+                Transforme seu lar hoje mesmo
+            </h2>
+            <p class="text-xl text-cinza-escuro/80 leading-relaxed mb-12 animate-slide-up" style="animation-delay: 0.1s;">
+                Avaliação gratuita em São Paulo. Sua família merece o melhor ambiente para viver.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center animate-slide-up" style="animation-delay: 0.2s;">
+                <button class="btn-gradient px-10 py-4 rounded-full text-lg font-medium text-white transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl">
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone w-5 h-5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        (11) 99999-9999
+                    </div>
+                </button>
+                <button class="border-2 px-10 py-4 rounded-full transition-all duration-300 text-lg border-aqua-verde text-aqua-verde hover:border-verde-musgo hover:bg-aqua-verde hover:text-white">
+                    <div class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" class="lucide lucide-message-circle w-5 h-5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+                        WhatsApp
+                    </div>
+                </button>
+            </div>
+            <p class="text-sm text-cinza-escuro/60 mt-8 animate-slide-up" style="animation-delay: 0.3s;">
+                Atendemos toda região de São Paulo • Orçamento sem compromisso
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 bg-cinza-escuro text-white" role="contentinfo">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <div class="text-2xl font-semibold text-aqua-verde mb-4">Aura Home</div>
+                    <p class="text-white/70 leading-relaxed mb-6 max-w-md">
+                        Transformamos estofados através de limpeza premium e tecnologia avançada. 
+                        Sua casa, renovada. Sua família, protegida.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-aqua-verde/20 rounded-full flex items-center justify-center hover:bg-aqua-verde/30 transition-colors duration-300" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" class="lucide lucide-instagram text-aqua-verde"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="m16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-aqua-verde/20 rounded-full flex items-center justify-center hover:bg-aqua-verde/30 transition-colors duration-300" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="facebook" class="lucide lucide-facebook text-aqua-verde"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-aqua-verde">Serviços</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li><a href="#" class="hover:text-aqua-verde transition-colors duration-300">Limpeza de Sofás</a></li>
+                        <li><a href="#" class="hover:text-aqua-verde transition-colors duration-300">Limpeza de Colchões</a></li>
+                        <li><a href="#" class="hover:text-aqua-verde transition-colors duration-300">Limpeza de Tapetes</a></li>
+                        <li><a href="#" class="hover:text-aqua-verde transition-colors duration-300">Limpeza de Cadeiras</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-aqua-verde">Contato</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            (11) 99999-9999
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-10 5L2 7"></path></svg>
+                            contato@aurahome.com.br
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            São Paulo, SP
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 pt-8 text-center">
+                <p class="text-white/60">© 2024 Aura Home. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+        
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Animações on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('[class*="animate-"]').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+
+
+</body></html>
