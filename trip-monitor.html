@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Viagens | Aura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0F172A; color: #E2E8F0; -webkit-font-smoothing: antialiased; }
+
+        .card { background: #1E293B; border: 1px solid #334155; border-radius: 16px; transition: border-color 0.2s; }
+        .card:hover { border-color: #475569; }
+        .card-alert { border-color: rgba(16,185,129,0.5) !important; }
+
+        .glass { background: rgba(15,23,42,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+        .btn-primary { background: #20B2AA; color: #fff; transition: background 0.2s; }
+        .btn-primary:hover { background: #1a9690; }
+        .btn-primary:disabled { background: #134e4a; color: #5eead4; cursor: not-allowed; }
+
+        input, select {
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #E2E8F0;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #20B2AA;
+            box-shadow: 0 0 0 3px rgba(32,178,170,0.15);
+        }
+        input::placeholder { color: #475569; }
+
+        @keyframes pulse-soft { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        .pulse-soft { animation: pulse-soft 1.8s infinite; }
+
+        @keyframes slide-up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+        .slide-up { animation: slide-up 0.35s ease; }
+
+        @keyframes spin { to{transform:rotate(360deg)} }
+        .spinner {
+            width: 20px; height: 20px;
+            border: 2px solid #334155;
+            border-top-color: #20B2AA;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        .notification {
+            position: fixed; bottom: 24px; right: 24px;
+            z-index: 9999; padding: 14px 20px;
+            border-radius: 12px; font-size: 14px; font-weight: 500;
+            max-width: 360px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<!-- ===================== MODAL: API TOKEN ===================== -->
+<div id="tokenModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="card p-8 max-w-md w-full mx-4 slide-up">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center">
+                <i data-lucide="key" class="w-5 h-5 text-teal-400"></i>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold">Configurar Apify</h2>
+                <p class="text-slate-400 text-sm">Token de API necessário</p>
+            </div>
+        </div>
+        <p class="text-slate-400 text-sm mb-1 leading-relaxed">
+            Para buscar voos, você precisa de um token da API do <span class="text-teal-400 font-medium">Apify</span>.
+        </p>
+        <ol class="text-slate-400 text-sm mb-5 space-y-1 list-decimal list-inside leading-relaxed">
+            <li>Crie uma conta em <span class="text-teal-400">apify.com</span></li>
+            <li>Vá em <strong class="text-slate-300">Settings → Integrations → API tokens</strong></li>
+            <li>Gere um token e cole abaixo</li>
+        </ol>
+        <label class="block text-sm font-medium text-slate-300 mb-2">Token da API</label>
+        <input type="password" id="tokenInput" placeholder="apify_api_xxxxxxxxxxxx"
+            class="w-full px-4 py-3 text-sm mb-4">
+        <div class="flex gap-3">
+            <button onclick="saveToken()"
+                class="btn-primary flex-1 py-3 rounded-xl font-medium text-sm">
+                Salvar e Continuar
+            </button>
+            <button onclick="loadDemoData(); closeTokenModal()"
+                class="flex-1 py-3 rounded-xl border border-slate-600 text-sm font-medium text-slate-400 hover:border-slate-400 transition-colors">
+                Ver Demo
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="glass sticky top-0 z-40 border-b border-slate-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center">
+                <i data-lucide="plane" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="flex items-baseline gap-2">
+                <span class="font-semibold text-lg">Monitor de Viagens</span>
+                <span class="text-slate-500 text-sm hidden sm:inline">by Aura</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div id="autoRefreshBadge" class="hidden items-center gap-2 text-xs text-slate-400 border border-slate-700 rounded-full px-3 py-1.5">
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-soft"></div>
+                <span>Monitorando</span>
+            </div>
+            <button onclick="showAddForm()"
+                class="btn-primary px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Nova Viagem</span>
+                <span class="sm:hidden">Nova</span>
+            </button>
+            <button onclick="openTokenModal()"
+                class="p-2 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors">
+                <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== MAIN ===================== -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Stats -->
+    <div id="statsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8"></div>
+
+    <!-- Add Trip Form -->
+    <div id="addTripForm" class="card p-6 mb-8 hidden">
+        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-5 h-5 text-teal-400"></i>
+            Adicionar Viagem para Monitorar
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Origem</label>
+                <input type="text" id="fOrigin" placeholder="GRU, São Paulo…" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Destino</label>
+                <input type="text" id="fDestination" placeholder="MIA, Miami…" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Data de Ida</label>
+                <input type="date" id="fDeparture" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                    Data de Volta <span class="text-slate-600 font-normal">(opcional)</span>
+                </label>
+                <input type="date" id="fReturn" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Passageiros</label>
+                <input type="number" id="fAdults" value="1" min="1" max="9" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Classe</label>
+                <select id="fClass" class="w-full px-4 py-3 text-sm">
+                    <option value="ECONOMY">Econômica</option>
+                    <option value="PREMIUM_ECONOMY">Econômica Premium</option>
+                    <option value="BUSINESS">Executiva</option>
+                    <option value="FIRST">Primeira Classe</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Moeda</label>
+                <select id="fCurrency" class="w-full px-4 py-3 text-sm">
+                    <option value="BRL">BRL (R$)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                    Alerta de preço <span class="text-slate-600 font-normal">(abaixo de)</span>
+                </label>
+                <input type="number" id="fAlert" min="0" placeholder="Ex: 2000" class="w-full px-4 py-3 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">Verificar automaticamente</label>
+                <select id="fInterval" class="w-full px-4 py-3 text-sm">
+                    <option value="0">Manual</option>
+                    <option value="3600000">A cada 1 hora</option>
+                    <option value="21600000">A cada 6 horas</option>
+                    <option value="86400000">A cada 24 horas</option>
+                </select>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-6">
+            <button onclick="addTrip()" id="addTripBtn"
+                class="btn-primary px-6 py-3 rounded-xl font-medium text-sm flex items-center gap-2">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                Buscar e Monitorar
+            </button>
+            <button onclick="hideAddForm()"
+                class="px-6 py-3 rounded-xl border border-slate-700 text-sm font-medium hover:border-slate-500 transition-colors text-slate-400">
+                Cancelar
+            </button>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-24">
+        <div class="w-16 h-16 bg-slate-800/80 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-slate-700">
+            <i data-lucide="map-pin" class="w-7 h-7 text-slate-600"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-slate-300 mb-2">Nenhuma viagem monitorada</h3>
+        <p class="text-slate-500 text-sm mb-6">Adicione uma viagem e monitore preços em tempo real</p>
+        <button onclick="showAddForm()"
+            class="btn-primary px-6 py-3 rounded-xl text-sm font-medium">
+            Adicionar Primeira Viagem
+        </button>
+    </div>
+
+    <!-- Trips Grid -->
+    <div id="tripsGrid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+</main>
+
+<!-- ===================== LOADING OVERLAY ===================== -->
+<div id="loadingOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="card p-8 text-center max-w-sm w-full mx-4 slide-up">
+        <div class="w-12 h-12 mx-auto mb-5" style="border:3px solid #334155;border-top-color:#20B2AA;border-radius:50%;animation:spin 0.7s linear infinite"></div>
+        <p class="font-semibold text-base" id="loadingTitle">Buscando voos…</p>
+        <p class="text-slate-400 text-sm mt-1.5" id="loadingSubtitle">Isso pode levar até 2 minutos</p>
+        <div id="loadingStatus" class="mt-3 text-xs text-slate-600 font-mono h-4"></div>
+    </div>
+</div>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+// ──────────────────────────────────────────────────────────────
+// Constants
+// ──────────────────────────────────────────────────────────────
+const ACTOR_ID = 'johnvc~Google-Flights-Data-Scraper-Flight-and-Price-Search';
+const APIFY   = 'https://api.apify.com/v2';
+
+// ──────────────────────────────────────────────────────────────
+// State
+// ──────────────────────────────────────────────────────────────
+const state = {
+    token:     localStorage.getItem('apify_token') || '',
+    trips:     JSON.parse(localStorage.getItem('trips_v2') || '[]'),
+    timers:    {}
+};
+
+function persist() {
+    localStorage.setItem('trips_v2', JSON.stringify(state.trips));
+}
+
+// ──────────────────────────────────────────────────────────────
+// Token
+// ──────────────────────────────────────────────────────────────
+function openTokenModal() {
+    document.getElementById('tokenInput').value = state.token;
+    document.getElementById('tokenModal').classList.remove('hidden');
+}
+function closeTokenModal() {
+    document.getElementById('tokenModal').classList.add('hidden');
+}
+function saveToken() {
+    const t = document.getElementById('tokenInput').value.trim();
+    if (!t) { notify('Insira um token válido', 'error'); return; }
+    state.token = t;
+    localStorage.setItem('apify_token', t);
+    closeTokenModal();
+    notify('Token salvo!', 'success');
+}
+
+// ──────────────────────────────────────────────────────────────
+// Apify API
+// ──────────────────────────────────────────────────────────────
+async function apiRequest(path, opts = {}) {
+    const res = await fetch(`${APIFY}${path}`, {
+        ...opts,
+        headers: { 'Authorization': `Bearer ${state.token}`, 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    });
+    if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `Erro ${res.status}`);
+    }
+    return res.json();
+}
+
+async function startRun(input) {
+    const data = await apiRequest(`/acts/${ACTOR_ID}/runs`, {
+        method: 'POST',
+        body: JSON.stringify(input)
+    });
+    return data.data;
+}
+
+async function pollRun(runId) {
+    const MAX = 180_000, INTERVAL = 3_000;
+    const t0 = Date.now();
+    while (Date.now() - t0 < MAX) {
+        await sleep(INTERVAL);
+        const { data } = await apiRequest(`/actor-runs/${runId}`);
+        setLoadingStatus(`Status: ${data.status}`);
+        if (data.status === 'SUCCEEDED') return data;
+        if (['FAILED','ABORTED','TIMED-OUT'].includes(data.status))
+            throw new Error(`Busca encerrada: ${data.status}`);
+    }
+    throw new Error('Tempo limite atingido. Tente novamente.');
+}
+
+async function fetchDataset(datasetId) {
+    const items = await apiRequest(`/datasets/${datasetId}/items?limit=10&clean=true`);
+    return Array.isArray(items) ? items : [];
+}
+
+async function searchFlights(trip) {
+    const input = {
+        origin:        trip.origin,
+        destination:   trip.destination,
+        departureDate: trip.departureDate,
+        adults:        trip.adults,
+        travelClass:   trip.travelClass,
+        currency:      trip.currency,
+        maxResults:    5,
+        ...(trip.returnDate ? { returnDate: trip.returnDate } : {})
+    };
+
+    const run       = await startRun(input);
+    const completed = await pollRun(run.id);
+    const items     = await fetchDataset(completed.defaultDatasetId);
+    return parseResults(items);
+}
+
+function parseResults(items) {
+    if (!items.length) return null;
+    const first = items[0];
+
+    // Schema A: { bestFlights, otherFlights }
+    if (first.bestFlights || first.otherFlights) {
+        const all = [...(first.bestFlights || []), ...(first.otherFlights || [])];
+        return buildResult(all, first.priceInsights);
+    }
+
+    // Schema B: flat list with price field
+    if (first.price !== undefined) {
+        return buildResult(items);
+    }
+
+    // Schema C: nested flights array inside single item
+    if (first.flights) {
+        return buildResult(first.flights, first.priceInsights);
+    }
+
+    return null;
+}
+
+function buildResult(flights, priceInsights = {}) {
+    const parsed = flights.map(f => {
+        const rawPrice = f.price ?? f.totalPrice ?? f.cost ?? 0;
+        const price    = typeof rawPrice === 'number' ? rawPrice : parseFloat(String(rawPrice).replace(/[^\d.]/g, '')) || 0;
+        const airline  = f.airline ?? f.airlineName ?? f.carrier ?? (f.flights?.[0]?.airline) ?? '—';
+        const duration = f.totalDuration ?? f.duration ?? f.durationMinutes ?? 0;
+        const stops    = f.layovers?.length ?? f.stops ?? f.numberOfStops ?? 0;
+        const departure = f.departureTime ?? f.departure ?? '';
+        const arrival   = f.arrivalTime   ?? f.arrival   ?? '';
+        return { price, airline, duration, stops, departure, arrival };
+    }).filter(f => f.price > 0).sort((a, b) => a.price - b.price);
+
+    if (!parsed.length) return null;
+
+    return {
+        lowestPrice:   parsed[0].price,
+        flights:       parsed.slice(0, 5),
+        priceInsights: priceInsights ?? {}
+    };
+}
+
+// ──────────────────────────────────────────────────────────────
+// Trip CRUD
+// ──────────────────────────────────────────────────────────────
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+async function addTrip() {
+    if (!state.token) { openTokenModal(); return; }
+
+    const origin      = document.getElementById('fOrigin').value.trim().toUpperCase();
+    const destination = document.getElementById('fDestination').value.trim().toUpperCase();
+    const departure   = document.getElementById('fDeparture').value;
+    const returnDate  = document.getElementById('fReturn').value;
+    const adults      = parseInt(document.getElementById('fAdults').value) || 1;
+    const travelClass = document.getElementById('fClass').value;
+    const currency    = document.getElementById('fCurrency').value;
+    const alertPrice  = parseFloat(document.getElementById('fAlert').value) || 0;
+    const interval    = parseInt(document.getElementById('fInterval').value) || 0;
+
+    if (!origin || !destination) { notify('Preencha origem e destino', 'error'); return; }
+    if (!departure)              { notify('Selecione a data de ida', 'error'); return; }
+
+    const trip = {
+        id: uid(), origin, destination,
+        departureDate: departure, returnDate: returnDate || null,
+        adults, travelClass, currency, alertPrice, interval,
+        status: 'checking', currentPrice: null, lowestPrice: null,
+        priceHistory: [], flights: [],
+        lastChecked: null, alertFired: false,
+        createdAt: new Date().toISOString()
+    };
+
+    state.trips.unshift(trip);
+    persist();
+    hideAddForm();
+    render();
+
+    await doRefresh(trip.id);
+    if (interval > 0) setupTimer(trip.id, interval);
+}
+
+async function doRefresh(tripId) {
+    const trip = state.trips.find(t => t.id === tripId);
+    if (!trip) return;
+
+    trip.status = 'checking';
+    render();
+    showLoading('Buscando voos…', `${trip.origin} → ${trip.destination}`);
+
+    try {
+        const result = await searchFlights(trip);
+
+        if (result && result.lowestPrice > 0) {
+            trip.currentPrice = result.lowestPrice;
+            trip.flights      = result.flights;
+            trip.priceHistory.push({ price: result.lowestPrice, ts: new Date().toISOString() });
+
+            if (!trip.lowestPrice || result.lowestPrice < trip.lowestPrice)
+                trip.lowestPrice = result.lowestPrice;
+
+            if (trip.alertPrice > 0 && result.lowestPrice <= trip.alertPrice && !trip.alertFired) {
+                trip.alertFired = true;
+                notify(`🎉 Alerta! ${trip.origin}→${trip.destination}: ${fmtPrice(result.lowestPrice, trip.currency)}`, 'alert');
+            } else if (result.lowestPrice > trip.alertPrice) {
+                trip.alertFired = false;
+            }
+
+            trip.status = 'ok';
+        } else {
+            trip.status = 'empty';
+        }
+    } catch (e) {
+        trip.status = 'error';
+        trip.error  = e.message;
+        notify(`Erro: ${e.message}`, 'error');
+    }
+
+    trip.lastChecked = new Date().toISOString();
+    persist();
+    hideLoading();
+    render();
+}
+
+function deleteTrip(id) {
+    if (!confirm('Remover esta viagem do monitoramento?')) return;
+    clearTimer(id);
+    state.trips = state.trips.filter(t => t.id !== id);
+    persist();
+    render();
+}
+
+function setupTimer(id, ms) {
+    clearTimer(id);
+    state.timers[id] = setInterval(() => doRefresh(id), ms);
+}
+function clearTimer(id) {
+    if (state.timers[id]) { clearInterval(state.timers[id]); delete state.timers[id]; }
+}
+
+// ──────────────────────────────────────────────────────────────
+// Demo Data
+// ──────────────────────────────────────────────────────────────
+function loadDemoData() {
+    const now = new Date().toISOString();
+    const makeHistory = (base, n) =>
+        Array.from({ length: n }, (_, i) => ({
+            price: base + Math.round((Math.random() - 0.5) * base * 0.15),
+            ts: new Date(Date.now() - (n - i) * 3_600_000).toISOString()
+        }));
+
+    state.trips = [
+        {
+            id: 'demo1', origin: 'GRU', destination: 'LIS',
+            departureDate: '2026-10-15', returnDate: '2026-10-29',
+            adults: 2, travelClass: 'ECONOMY', currency: 'BRL',
+            alertPrice: 3500, interval: 0, status: 'ok',
+            currentPrice: 3248, lowestPrice: 3100,
+            priceHistory: makeHistory(3400, 8),
+            flights: [
+                { price: 3248, airline: 'TAP Air Portugal', duration: 625, stops: 0, departure: '22:10', arrival: '12:35' },
+                { price: 3490, airline: 'Iberia',           duration: 780, stops: 1, departure: '18:00', arrival: '14:20' },
+                { price: 3712, airline: 'LATAM',            duration: 900, stops: 1, departure: '08:55', arrival: '10:15' }
+            ],
+            lastChecked: now, alertFired: true, createdAt: now
+        },
+        {
+            id: 'demo2', origin: 'GRU', destination: 'MIA',
+            departureDate: '2026-12-20', returnDate: '2027-01-04',
+            adults: 1, travelClass: 'ECONOMY', currency: 'USD',
+            alertPrice: 800, interval: 0, status: 'ok',
+            currentPrice: 950, lowestPrice: 820,
+            priceHistory: makeHistory(1000, 6),
+            flights: [
+                { price: 950, airline: 'American Airlines', duration: 560, stops: 0, departure: '09:30', arrival: '18:05' },
+                { price: 1080, airline: 'LATAM',            duration: 720, stops: 1, departure: '06:00', arrival: '19:30' }
+            ],
+            lastChecked: now, alertFired: false, createdAt: now
+        },
+        {
+            id: 'demo3', origin: 'CGH', destination: 'SCL',
+            departureDate: '2026-09-05', returnDate: null,
+            adults: 1, travelClass: 'BUSINESS', currency: 'BRL',
+            alertPrice: 0, interval: 0, status: 'ok',
+            currentPrice: 2890, lowestPrice: 2650,
+            priceHistory: makeHistory(2800, 4),
+            flights: [
+                { price: 2890, airline: 'LATAM Business', duration: 270, stops: 0, departure: '07:00', arrival: '10:30' }
+            ],
+            lastChecked: now, alertFired: false, createdAt: now
+        }
+    ];
+    persist();
+    render();
+    notify('Dados de demonstração carregados', 'success');
+}
+
+// ──────────────────────────────────────────────────────────────
+// Render
+// ──────────────────────────────────────────────────────────────
+function render() {
+    renderStats();
+    renderTrips();
+    lucide.createIcons();
+}
+
+function renderStats() {
+    const trips     = state.trips;
+    const alerts    = trips.filter(t => t.alertFired).length;
+    const withPrice = trips.filter(t => t.currentPrice).length;
+    const checks    = trips.reduce((s, t) => s + t.priceHistory.length, 0);
+
+    document.getElementById('statsRow').innerHTML = `
+        ${statCard(trips.length, 'Monitoradas',  'map-pin',         'text-teal-400')}
+        ${statCard(alerts,       'Alertas Ativos','bell',            'text-emerald-400')}
+        ${statCard(withPrice,    'Com Preço',     'tag',             'text-blue-400')}
+        ${statCard(checks,       'Verificações',  'activity',        'text-purple-400')}
+    `;
+}
+function statCard(val, label, icon, color) {
+    return `
+        <div class="card p-5 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                <i data-lucide="${icon}" class="w-5 h-5 ${color}"></i>
+            </div>
+            <div>
+                <div class="text-2xl font-bold ${color}">${val}</div>
+                <div class="text-slate-500 text-xs mt-0.5">${label}</div>
+            </div>
+        </div>`;
+}
+
+function renderTrips() {
+    const grid  = document.getElementById('tripsGrid');
+    const empty = document.getElementById('emptyState');
+    const badge = document.getElementById('autoRefreshBadge');
+
+    if (!state.trips.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        badge.classList.replace('flex', 'hidden');
+        badge.classList.add('hidden');
+        return;
+    }
+
+    empty.classList.add('hidden');
+    const hasTimer = Object.keys(state.timers).length > 0;
+    badge.classList.toggle('hidden', !hasTimer);
+    badge.classList.toggle('flex', hasTimer);
+
+    grid.innerHTML = state.trips.map(tripCard).join('');
+}
+
+function tripCard(t) {
+    const change   = priceChange(t);
+    const round    = !!t.returnDate;
+    const statusDot = { ok:'bg-emerald-400', checking:'bg-yellow-400 pulse-soft', error:'bg-red-400', empty:'bg-slate-500' }[t.status] || 'bg-slate-500';
+
+    return `
+    <div class="card p-6 slide-up ${t.alertFired ? 'card-alert' : ''}">
+
+        <!-- Route -->
+        <div class="flex items-start justify-between mb-5">
+            <div>
+                <div class="flex items-center gap-2 text-xl font-bold tracking-wide">
+                    <span>${t.origin}</span>
+                    <i data-lucide="${round ? 'arrow-left-right' : 'arrow-right'}" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                    <span>${t.destination}</span>
+                </div>
+                <div class="text-slate-500 text-xs mt-1 flex flex-wrap gap-x-2">
+                    <span>${fmtDate(t.departureDate)}${t.returnDate ? ' → ' + fmtDate(t.returnDate) : ''}</span>
+                    <span>·</span>
+                    <span>${t.adults} pax</span>
+                    <span>·</span>
+                    <span>${fmtClass(t.travelClass)}</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+                ${t.alertFired ? '<span class="text-xs px-2 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">🎉 Alerta!</span>' : ''}
+                <div class="w-2 h-2 rounded-full ${statusDot}"></div>
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-5">
+            ${t.status === 'checking' ? `
+                <div class="flex items-center gap-2 text-slate-400 text-sm">
+                    <div class="spinner"></div> Buscando preços…
+                </div>
+            ` : t.currentPrice ? `
+                <div class="flex items-baseline gap-3 flex-wrap">
+                    <span class="text-3xl font-bold">${fmtPrice(t.currentPrice, t.currency)}</span>
+                    ${change ? `
+                        <span class="text-sm font-medium ${change.good ? 'text-emerald-400' : 'text-red-400'} flex items-center gap-1">
+                            <i data-lucide="${change.good ? 'trending-down' : 'trending-up'}" class="w-3 h-3"></i>
+                            ${change.label}
+                        </span>` : ''}
+                </div>
+                ${t.lowestPrice && t.lowestPrice < t.currentPrice ? `
+                    <div class="text-xs text-slate-600 mt-1">Mínimo histórico: ${fmtPrice(t.lowestPrice, t.currency)}</div>
+                ` : ''}
+            ` : t.status === 'error' ? `
+                <div class="text-red-400 text-sm flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span>${t.error || 'Erro na busca'}</span>
+                </div>
+            ` : `<div class="text-slate-600 text-sm">Sem resultados</div>`}
+        </div>
+
+        <!-- Sparkline -->
+        ${sparkline(t.priceHistory, t.currency)}
+
+        <!-- Flight list -->
+        ${t.flights && t.flights.length ? `
+        <div class="mt-4 space-y-1.5">
+            ${t.flights.slice(0, 3).map(f => `
+            <div class="flex items-center justify-between text-xs bg-slate-800/60 rounded-lg px-3 py-2.5 gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="plane" class="w-3 h-3 text-slate-500 shrink-0"></i>
+                    <span class="text-slate-300 truncate">${f.airline}</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-slate-500 shrink-0">
+                    ${f.duration ? `<span>${fmtDuration(f.duration)}</span>` : ''}
+                    <span>${f.stops === 0 ? 'Direto' : f.stops + (f.stops === 1 ? ' escala' : ' escalas')}</span>
+                    <span class="font-semibold text-slate-200">${fmtPrice(f.price, t.currency)}</span>
+                </div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        <!-- Alert info -->
+        ${t.alertPrice > 0 ? `
+        <div class="mt-3 text-xs text-slate-600 flex items-center gap-1.5">
+            <i data-lucide="bell" class="w-3 h-3"></i>
+            Alerta configurado em ${fmtPrice(t.alertPrice, t.currency)}
+        </div>` : ''}
+
+        <!-- Footer -->
+        <div class="mt-5 pt-4 border-t border-slate-700/50 flex items-center justify-between">
+            <span class="text-xs text-slate-600">
+                ${t.lastChecked ? 'Atualizado ' + timeAgo(t.lastChecked) : 'Nunca verificado'}
+            </span>
+            <div class="flex gap-2">
+                <button onclick="doRefresh('${t.id}')" title="Atualizar agora"
+                    class="p-2 rounded-lg border border-slate-700 hover:border-teal-500 hover:text-teal-400 text-slate-500 transition-colors">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteTrip('${t.id}')" title="Remover"
+                    class="p-2 rounded-lg border border-slate-700 hover:border-red-500 hover:text-red-400 text-slate-500 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function sparkline(history, currency) {
+    if (!history || history.length < 2) {
+        return `<div class="text-xs text-slate-700 text-center py-1">Histórico disponível após 2+ verificações</div>`;
+    }
+    const prices = history.map(h => h.price);
+    const min = Math.min(...prices), max = Math.max(...prices), range = max - min || 1;
+    const W = 300, H = 56, PAD = 6;
+
+    const pts = prices.map((p, i) => {
+        const x = (PAD + (i / (prices.length - 1)) * (W - 2 * PAD)).toFixed(1);
+        const y = (H - PAD - ((p - min) / range) * (H - 2 * PAD)).toFixed(1);
+        return `${x},${y}`;
+    });
+
+    const last  = prices[prices.length - 1];
+    const first = prices[0];
+    const good  = last <= first;
+    const color = good ? '#10B981' : '#EF4444';
+
+    const [lx, ly] = pts[pts.length - 1].split(',');
+    const [fx, fy] = pts[0].split(',');
+    const areaPath = `M${fx},${H} L${pts.join(' L')} L${lx},${H} Z`;
+
+    return `
+    <div>
+        <div class="flex justify-between text-xs text-slate-600 mb-1">
+            <span>Histórico de preços</span>
+            <span>${history.length} verificações</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" class="w-full" style="height:56px">
+            <defs>
+                <linearGradient id="sg${currency}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${color}" stop-opacity=".25"/>
+                    <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path d="${areaPath}" fill="url(#sg${currency})"/>
+            <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="${lx}" cy="${ly}" r="3" fill="${color}"/>
+        </svg>
+        <div class="flex justify-between text-xs text-slate-700 mt-1">
+            <span>Mín ${fmtPrice(min, currency)}</span>
+            <span>Máx ${fmtPrice(max, currency)}</span>
+        </div>
+    </div>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// Formatters
+// ──────────────────────────────────────────────────────────────
+function fmtPrice(val, cur = 'BRL') {
+    if (!val && val !== 0) return '—';
+    const loc = { BRL:'pt-BR', USD:'en-US', EUR:'de-DE' };
+    return new Intl.NumberFormat(loc[cur] || 'pt-BR', { style:'currency', currency:cur, maximumFractionDigits:0 }).format(val);
+}
+function fmtDate(s) {
+    if (!s) return '';
+    const [y, m, d] = s.split('-');
+    return `${d}/${m}/${y}`;
+}
+function fmtClass(c) {
+    return { ECONOMY:'Eco', PREMIUM_ECONOMY:'Eco+', BUSINESS:'Business', FIRST:'1ª Classe' }[c] || c;
+}
+function fmtDuration(min) {
+    if (!min) return '';
+    const h = Math.floor(min / 60), m = min % 60;
+    return h > 0 ? `${h}h${m > 0 ? m + 'm' : ''}` : `${m}m`;
+}
+function timeAgo(iso) {
+    const sec = Math.floor((Date.now() - new Date(iso)) / 1000);
+    if (sec < 60) return 'agora mesmo';
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `há ${min}min`;
+    const h = Math.floor(min / 60);
+    if (h < 24) return `há ${h}h`;
+    return `há ${Math.floor(h / 24)}d`;
+}
+function priceChange(t) {
+    if (t.priceHistory.length < 2) return null;
+    const cur  = t.priceHistory[t.priceHistory.length - 1].price;
+    const prev = t.priceHistory[t.priceHistory.length - 2].price;
+    const diff = cur - prev;
+    if (diff === 0) return null;
+    return { good: diff < 0, label: `${diff < 0 ? '−' : '+'}${fmtPrice(Math.abs(diff), t.currency)}` };
+}
+
+// ──────────────────────────────────────────────────────────────
+// UI Helpers
+// ──────────────────────────────────────────────────────────────
+function showAddForm() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fDeparture').min = today;
+    document.getElementById('fReturn').min    = today;
+    const form = document.getElementById('addTripForm');
+    form.classList.remove('hidden');
+    form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function hideAddForm() { document.getElementById('addTripForm').classList.add('hidden'); }
+
+function showLoading(title, sub) {
+    document.getElementById('loadingTitle').textContent    = title;
+    document.getElementById('loadingSubtitle').textContent = sub || '';
+    document.getElementById('loadingStatus').textContent   = '';
+    document.getElementById('loadingOverlay').classList.remove('hidden');
+}
+function setLoadingStatus(s) {
+    const el = document.getElementById('loadingStatus');
+    if (el) el.textContent = s;
+}
+function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+
+function notify(msg, type = 'info') {
+    document.querySelectorAll('.notification').forEach(n => n.remove());
+    const colors = { success:'#10B981', error:'#EF4444', alert:'#20B2AA', info:'#3B82F6' };
+    const el = document.createElement('div');
+    el.className = 'notification slide-up';
+    el.style.background = colors[type] || colors.info;
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ──────────────────────────────────────────────────────────────
+// Boot
+// ──────────────────────────────────────────────────────────────
+function init() {
+    render();
+
+    if (!state.token) setTimeout(openTokenModal, 400);
+
+    state.trips.forEach(t => { if (t.interval > 0) setupTimer(t.id, t.interval); });
+
+    document.getElementById('tokenModal').addEventListener('click', e => {
+        if (e.target.id === 'tokenModal' && state.token) closeTokenModal();
+    });
+    document.getElementById('tokenInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') saveToken();
+    });
+
+    lucide.createIcons();
+}
+
+init();
+</script>
+</body>
+</html>
